@@ -1,57 +1,63 @@
 import React from "react";
 import "./home.css";
 import logo1 from "../assets/SUC logo_1_copy.png";
-import brochure from "../assets/SuC Brochure 2025.pdf";
+import brochure from "../assets/SuC Brochure 2027.pdf";
 
 const Home = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 py-12">
-    <div id="suc_logo" className="flex items-center justify-center mt-8">
-      <div>
-        <img
-          id="image_logo"
-          src={logo1}
-          alt="SUC logo"
-          className="w-[75%] py-8 ml-[35px] md:ml-16"
-        />
-      </div>
+  <section
+    id="top"
+    className="max-w-7xl mx-auto px-6 py-12 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
+  >
+    <div id="suc_logo" className="flex items-center justify-center">
+      <img
+        id="image_logo"
+        src={logo1}
+        alt="Startup Conclave — Make Ideas Happen"
+        className="w-[82%] max-w-md mx-auto drop-shadow-[0_10px_30px_rgba(220,38,38,0.25)]"
+      />
     </div>
 
-    <div className="flex flex-col items-center justify-center mt-8 p-2">
-      <p className="text-center">
-        <span className="text-[#B70404] font-bold">
-          Central India's Largest B-Plan Competition.
-        </span>
-        <br />
-        <span className="text-2xl">
-          Registrations for SUC 2026 has Started !!!
-        </span>
+    <div className="flex flex-col items-center md:items-start text-center md:text-left justify-center space-y-5">
+      <span className="inline-block px-4 py-1.5 rounded-full bg-red-600/20 border border-red-500/50 text-red-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">
+        Central India&apos;s Largest B-Plan Competition
+      </span>
+
+      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Startup Conclave <span className="text-[#ff1e1e]">2027</span>
+      </h1>
+
+      <p className="text-gray-300 text-base sm:text-lg max-w-xl leading-relaxed">
+        An amalgamation of innovation, growth, and PAN-India networking by{" "}
+        <span className="text-white font-semibold">E-Cell VNIT</span>. Pitch
+        your idea, connect with mentors and investors, and make ideas happen.
       </p>
 
-      <div>
-        <a
-          href="https://unstop.com/p/startup-conclave-consortium26-consortium26-the-entrepreneurship-cell-vnit-1632203"
-          target="_blank"
-          rel="noreferrer"
-          className="mr-8"
+      <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+        <button
+          type="button"
+          disabled
+          aria-disabled="true"
+          title="Registrations for Startup Conclave 2027 will open soon"
+          className="inline-flex items-center gap-2 bg-zinc-800/90 border border-red-500/50 text-gray-200 font-semibold py-2.5 px-6 rounded-lg cursor-not-allowed opacity-90"
         >
-          <button className="bg-[#ff0000] scale-110 hover:bg-red-700 text-white font-bold mt-2 py-2 px-4 rounded">
-            Register Now
-          </button>
-        </a>
+          <span>Registrations Coming Soon</span>
+          <span className="text-xs px-2 py-0.5 rounded bg-red-600/30 text-red-300 uppercase tracking-wider">
+            2027
+          </span>
+        </button>
 
         <a
           href={brochure}
-          download="StartUp Conclave Media Brochure.pdf"
+          download="StartUp Conclave 2027 Brochure.pdf"
           target="_blank"
           rel="noreferrer"
+          className="inline-flex items-center gap-2 bg-[#ff0000] hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-lg shadow-red-600/30 transition-all hover:scale-105"
         >
-          <button className="bg-[#ff0000] scale-110 hover:bg-red-700 text-white font-bold mt-2 py-2 px-4 rounded">
-            Brochure
-          </button>
+          Download Brochure
         </a>
       </div>
     </div>
-  </div>
+  </section>
 );
 
 export default Home;

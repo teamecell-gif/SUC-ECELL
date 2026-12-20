@@ -1,48 +1,56 @@
-import { Fragment } from "react";
+import React, { Fragment } from "react";
 import { Popover, Transition } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-
-import React from "react";
 
 import ecell from "../assets/ecell logo.png";
 
 const navigation = [
-  { name: "Home", href: "/#" },
-  { name: "About", href: "/#about" },
-  { name: "Process", href: "/#timeline" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Home", href: "#top" },
+  { name: "About", href: "#about" },
+  { name: "Structure", href: "#timeline" },
+  { name: "Stats", href: "#stats" },
+  { name: "Investors", href: "#investors" },
+  { name: "Speakers", href: "#speakers" },
+  { name: "Partners", href: "#partners" },
+  { name: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
   return (
-    <Popover className="relative w-full bg-black z-50">
-      <div className="pl-10 pr-5 flex items-center justify-between py-2 md:justify-start md:space-x-10">
-        <div className="flex gap-4 justify-start">
-          <a href="https://www.ecellvnit.org/">
+    <Popover className="sticky top-0 w-full bg-black/95 backdrop-blur-md border-b border-red-900/40 z-50">
+      <div className="max-w-7xl mx-auto pl-6 pr-5 flex items-center justify-between py-2.5 md:space-x-6">
+        <div className="flex gap-4 justify-start shrink-0">
+          <a
+            href="https://www.ecellvnit.org/"
+            target="_blank"
+            rel="noreferrer"
+          >
             <span className="sr-only">E-Cell VNIT</span>
             <img
-              height={150}
-              width={100}
-              priority
+              height={48}
+              width={110}
               src={ecell}
               alt="E-Cell VNIT"
+              className="h-10 w-auto object-contain"
             />
           </a>
         </div>
-        <div className="-my-2 mr-2 md:hidden">
-          <Popover.Button className="inline-flex items-center justify-center bg-[#181818] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-900">
+
+        <div className="-my-2 mr-1 md:hidden">
+          <Popover.Button className="inline-flex items-center justify-center rounded-md bg-[#181818] p-2 text-gray-300 hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-600">
             <span className="sr-only">Open menu</span>
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </Popover.Button>
         </div>
+
         <Popover.Group
           as="nav"
-          className="w-full hidden space-x-10 md:flex md:justify-end pr-10"
+          className="hidden md:flex md:items-center md:justify-end md:space-x-5 lg:space-x-7"
         >
-          {navigation.map((item, idx) => (
+          {navigation.map((item) => (
             <a
-              key={idx}
-              className="text-xs lg:text-lg uppercase text-white hover:text-gray-300"
+              key={item.name}
+              className="text-xs lg:text-sm font-medium uppercase tracking-wider text-gray-200 hover:text-red-500 transition-colors whitespace-nowrap"
               href={item.href}
             >
               {item.name}
@@ -53,40 +61,40 @@ const Navbar = () => {
 
       <Transition
         as={Fragment}
-        enter="duration-800 ease-out"
+        enter="duration-200 ease-out"
         enterFrom="opacity-0 scale-95"
         enterTo="opacity-100 scale-100"
         leave="duration-100 ease-in"
         leaveFrom="opacity-100 scale-100"
         leaveTo="opacity-0 scale-95"
       >
-        <Popover.Panel className="absolute inset-x-0 top-0 origin-top-right transform transition md:hidden">
-          <div className="divide-y-2 divide-gray-50 bg-[#000000] shadow-lg ring-1 ring-black ring-opacity-5">
-            <div className="px-5 pt-5 pb-6">
+        <Popover.Panel className="absolute inset-x-0 top-0 origin-top-right transform transition md:hidden z-50">
+          <div className="bg-black border-b border-red-900/50 shadow-xl ring-1 ring-white/10">
+            <div className="px-5 pt-4 pb-6">
               <div className="flex items-center justify-between">
                 <div>
                   <img
-                    height={100}
+                    height={40}
                     width={100}
-                    priority
                     src={ecell}
                     alt="E-Cell VNIT"
+                    className="h-9 w-auto object-contain"
                   />
                 </div>
                 <div className="-mr-2">
-                  <Popover.Button className="inline-flex items-center justify-center rounded-md bg-[#181818] p-2 text-white hover:bg-gray-900 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-900">
+                  <Popover.Button className="inline-flex items-center justify-center rounded-md bg-[#181818] p-2 text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-600">
                     <span className="sr-only">Close menu</span>
                     <XMarkIcon className="h-6 w-6" aria-hidden="true" />
                   </Popover.Button>
                 </div>
               </div>
               <div className="mt-6">
-                <nav className="grid gap-y-6 justify-center">
-                  {navigation.map((item, idx) => (
+                <nav className="grid gap-y-4 text-center">
+                  {navigation.map((item) => (
                     <Popover.Button
                       as="a"
-                      key={idx}
-                      className="text-md uppercase text-white hover:text-gray-700"
+                      key={item.name}
+                      className="text-sm font-medium uppercase tracking-wider text-gray-100 hover:text-red-500 py-1"
                       href={item.href}
                     >
                       {item.name}
