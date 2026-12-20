@@ -32,26 +32,26 @@ const Home = () => (
         your idea, connect with mentors and investors, and make ideas happen.
       </p>
 
+      <p className="text-sm sm:text-base font-semibold text-yellow-400 tracking-wide">
+        Registrations for SUC 2027 have started!
+      </p>
+
       <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          title="Registrations for Startup Conclave 2027 will open soon"
-          className="inline-flex items-center gap-2 bg-zinc-800/90 border border-red-500/50 text-gray-200 font-semibold py-2.5 px-6 rounded-lg cursor-not-allowed opacity-90"
+        <a
+          href="https://unstop.com/competitions/startup-conclave-2027-vnit-nagpur-1873445"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 bg-[#ff0000] hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-lg shadow-red-600/30 transition-all hover:scale-105"
         >
-          <span>Registrations Coming Soon</span>
-          <span className="text-xs px-2 py-0.5 rounded bg-red-600/30 text-red-300 uppercase tracking-wider">
-            2027
-          </span>
-        </button>
+          Register Now
+        </a>
 
         <a
           href={brochure}
           download="StartUp Conclave 2027 Brochure.pdf"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 bg-[#ff0000] hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-lg shadow-red-600/30 transition-all hover:scale-105"
+          className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-red-600/70 text-white font-bold py-2.5 px-6 rounded-lg shadow-lg transition-all hover:scale-105"
         >
           Download Brochure
         </a>

@@ -62,9 +62,14 @@ const TimeLine = () => (
           talks and executive summaries to PAN-India networking meets,
           mentorship, and the final Shark Tank pitch at Consortium, VNIT.
         </p>
-        <p className="inline-block text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/40 text-yellow-300">
-          2027 Schedule Dates — To Be Announced
-        </p>
+        <a
+          href="https://unstop.com/competitions/startup-conclave-2027-vnit-nagpur-1873445"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block text-xs font-semibold uppercase tracking-wider px-4 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/50 text-yellow-300 hover:bg-yellow-400/20 transition-colors"
+        >
+          Registrations Open on Unstop &rarr;
+        </a>
       </div>
 
       {/* Right Timeline Column */}
